@@ -1,0 +1,119 @@
+{% extends 'layout.html' %}
+{% block content %}
+
+<!-- Hero Section -->
+<section class="py-5 text-center bg-light rounded mb-5">
+  <div class="container">
+    <h1 class="display-4 fw-bold mb-3">Customer Segmentation & Market Basket Analysis</h1>
+    <p class="lead fs-5 mb-4">Unlock retail insights: segment customers by behavior, discover product associations, and drive targeted business strategies.</p>
+    <a href="/upload" class="btn btn-primary btn-lg me-2">Get Started</a>
+    <a href="#features" class="btn btn-outline-secondary btn-lg">Learn More</a>
+  </div>
+</section>
+
+<!-- Features Overview -->
+<section id="features" class="mb-5">
+  <h2 class="mb-4 text-center">What You Can Do</h2>
+  <div class="row g-4">
+    <div class="col-md-6">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">📊 Data Cleaning & Exploration</h5>
+          <p class="card-text">Remove duplicates, fix missing values, and generate interactive charts for sales trends, product distribution, and revenue by region.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">👥 Customer Behavior Analysis</h5>
+          <p class="card-text">Perform RFM analysis (Recency, Frequency, Monetary) to understand customer purchase patterns and value.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">🎯 Smart Segmentation</h5>
+          <p class="card-text">Use K-Means clustering to automatically segment customers into Premium, Loyal, Occasional, and At-Risk groups.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">🛒 Market Basket Analysis</h5>
+          <p class="card-text">Discover product associations using the Apriori algorithm to identify cross-sell and bundle opportunities.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Workflow Steps -->
+<section class="mb-5 bg-light py-5 rounded">
+  <div class="container">
+    <h2 class="mb-4 text-center">How It Works</h2>
+    <div class="row">
+      <div class="col-md-3 text-center mb-4">
+        <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 60px; height: 60px; font-size: 24px;">1</div>
+        <h5 class="mt-3">Upload</h5>
+        <p class="small">Import your CSV dataset with transaction records.</p>
+      </div>
+      <div class="col-md-3 text-center mb-4">
+        <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 60px; height: 60px; font-size: 24px;">2</div>
+        <h5 class="mt-3">Clean</h5>
+        <p class="small">Auto-clean: remove duplicates, fix missing values, create metrics.</p>
+      </div>
+      <div class="col-md-3 text-center mb-4">
+        <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 60px; height: 60px; font-size: 24px;">3</div>
+        <h5 class="mt-3">Analyze</h5>
+        <p class="small">Generate EDA charts, RFM, segmentation, and basket rules.</p>
+      </div>
+      <div class="col-md-3 text-center mb-4">
+        <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 60px; height: 60px; font-size: 24px;">4</div>
+        <h5 class="mt-3">Report</h5>
+        <p class="small">Get insights and download a comprehensive PDF report.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Quick Start Guide -->
+<section class="mb-5">
+  <div class="row">
+    <div class="col-md-8">
+      <div class="card border-info">
+        <div class="card-header bg-info text-white">
+          <h5 class="mb-0">Quick Start Guide</h5>
+        </div>
+        <div class="card-body">
+          <ol>
+            <li><strong>Prepare CSV:</strong> Ensure your file has columns like <code>InvoiceNo</code>, <code>Description</code>, <code>Quantity</code>, <code>InvoiceDate</code>, <code>UnitPrice</code>, <code>CustomerID</code>, <code>Country</code>.</li>
+            <li><strong>Upload:</strong> Go to <a href="/upload">Upload</a> and select your CSV.</li>
+            <li><strong>Process:</strong> Follow the workflow: Cleaning → EDA → Behavior → Segmentation → Market Basket.</li>
+            <li><strong>Insights:</strong> View business insights and download your report.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card border-success">
+        <div class="card-header bg-success text-white">
+          <h5 class="mb-0">Sample Data</h5>
+        </div>
+        <div class="card-body">
+          <p class="small">A sample retail dataset is included. Use it to test the system before uploading your own data.</p>
+          <a href="/upload" class="btn btn-success btn-sm">Try Sample Data</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer Note -->
+<section class="text-center py-4 border-top">
+  <p class="text-muted small">Built with Flask, Pandas, Scikit-Learn, Plotly | Data Science Mini Project</p>
+</section>
+
+{% endblock %}

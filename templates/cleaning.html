@@ -1,0 +1,22 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h2>Data Cleaning</h2>
+<div class="row">
+  <div class="col-md-6">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5>Before Cleaning</h5>
+        <div class="table-responsive">{{ before_html | safe }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5>After Cleaning</h5>
+        <div class="table-responsive">{{ after_html | safe }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

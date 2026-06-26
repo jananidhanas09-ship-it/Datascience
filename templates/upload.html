@@ -1,0 +1,25 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h2>Upload Dataset</h2>
+<div class="card mb-3">
+  <div class="card-body">
+    <form method="post" enctype="multipart/form-data">
+      <div class="mb-3">
+        <label class="form-label">CSV file</label>
+        <input class="form-control" type="file" name="file" accept=".csv" required>
+      </div>
+      <button class="btn btn-primary" type="submit">Upload</button>
+    </form>
+  </div>
+</div>
+
+{% if preview %}
+<div class="card">
+  <div class="card-body">
+    <h5>Dataset Preview</h5>
+    <p>Total Rows: <strong>{{ rows }}</strong> — Columns: <strong>{{ cols }}</strong></p>
+    <div class="table-responsive">{{ preview | safe }}</div>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

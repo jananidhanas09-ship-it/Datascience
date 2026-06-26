@@ -1,0 +1,30 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h2>Results</h2>
+<div class="row">
+  <div class="col-md-3">
+    <div class="card p-3">
+      <h5>Silhouette Score</h5>
+      <p>{{ silhouette }}</p>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card p-3">
+      <h5>Number of Clusters</h5>
+      <p>{{ n_clusters }}</p>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card p-3">
+      <h5>Total Rules</h5>
+      <p>{{ total_rules }}</p>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card p-3">
+      <h5>Top Rule</h5>
+      <p>{{ top_rule }}</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

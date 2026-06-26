@@ -1,0 +1,31 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h2>Project Report</h2>
+<div class="mb-3">
+  <a class="btn btn-success" href="/download_report">Download PDF Report</a>
+  <a class="btn btn-secondary" href="/results">View Results</a>
+  </div>
+
+<h4>Dataset Summary</h4>
+{% if cleaned is not none %}
+  <p>Rows: {{ cleaned.shape[0] }}, Columns: {{ cleaned.shape[1] }}</p>
+{% else %}
+  <p>No cleaned dataset available.</p>
+{% endif %}
+
+<h4>RFM Sample</h4>
+{% if rfm is not none %}
+  <div class="table-responsive">{{ rfm.head(20).to_html(classes='table table-sm') | safe }}</div>
+{% endif %}
+
+<h4>Segmentation Sample</h4>
+{% if seg is not none %}
+  <div class="table-responsive">{{ seg.head(20).to_html(classes='table table-sm') | safe }}</div>
+{% endif %}
+
+<h4>Top Rules</h4>
+{% if rules is not none %}
+  <div class="table-responsive">{{ rules.head(20).to_html(classes='table table-sm') | safe }}</div>
+{% endif %}
+
+{% endblock %}

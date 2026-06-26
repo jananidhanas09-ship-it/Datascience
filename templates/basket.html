@@ -1,0 +1,10 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h2>Market Basket Analysis</h2>
+<div class="card mb-3">
+  <div class="card-body">
+    <h5>Top Association Rules</h5>
+    <div class="table-responsive">{{ rules_html | safe }}</div>
+  </div>
+</div>
+{% endblock %}

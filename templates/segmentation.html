@@ -1,0 +1,48 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h2>Customer Segmentation</h2>
+{% if warning %}
+<div class="alert alert-warning" role="alert">
+  {{ warning }}
+</div>
+{% endif %}
+<div class="row mb-3">
+  <div class="col-md-6">
+    <div class="card p-3">
+      <h5>Elbow Method</h5>
+      <div id="elbow"></div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card p-3">
+      <h5>Cluster Visualization</h5>
+      <div id="cluster"></div>
+    </div>
+  </div>
+</div>
+<div class="card mb-3">
+  <div class="card-body">
+    <h5>Cluster Counts</h5>
+    <ul>
+      {% for k,v in cluster_counts.items() %}
+        <li><strong>{{ k }}:</strong> {{ v }}</li>
+      {% endfor %}
+    </ul>
+    <p>Silhouette Score: {{ sil_score }}</p>
+    <p>Number of Clusters: {{ n_clusters }}</p>
+  </div>
+</div>
+<div class="card">
+  <div class="card-body">
+    <h5>Segment Sample</h5>
+    <div class="table-responsive">{{ table | safe }}</div>
+  </div>
+</div>
+
+<script>
+  const elbow = {{ fig_elbow | safe }};
+  const cluster = {{ fig_cluster | safe }};
+  Plotly.newPlot('elbow', elbow.data, elbow.layout || {});
+  Plotly.newPlot('cluster', cluster.data, cluster.layout || {});
+</script>
+{% endblock %}

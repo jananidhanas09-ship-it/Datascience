@@ -1,0 +1,16 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h2>Customer Behavior (RFM Analysis)</h2>
+<div class="card mb-3">
+  <div class="card-body">
+    <h5>RFM Table (sample)</h5>
+    <div class="table-responsive">{{ rfm_table | safe }}</div>
+  </div>
+</div>
+<div class="card">
+  <div class="card-body">
+    <h5>RFM Summary</h5>
+    <div class="table-responsive">{{ summary | safe }}</div>
+  </div>
+</div>
+{% endblock %}
